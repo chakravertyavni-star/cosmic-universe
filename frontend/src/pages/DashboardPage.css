@@ -1,0 +1,155 @@
+.dash {
+  display: grid;
+  gap: 20px;
+}
+
+/* ---------- Hero ---------- */
+
+.dash__hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.dash__intro h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.025em;
+  margin: 4px 0 6px;
+}
+
+.dash__line {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.dash__line strong {
+  color: var(--critical);
+  font-size: 1.05rem;
+}
+
+.dash__score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Conic ring avoids another chart component for a single value. */
+.dash__score-ring {
+  --pct: 0;
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--brand) calc(var(--pct) * 1%),
+    var(--border) calc(var(--pct) * 1%)
+  );
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dash__score-ring::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.dash__score-value {
+  position: relative;
+  z-index: 1;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  letter-spacing: -0.02em;
+}
+
+.dash__score-meta {
+  display: grid;
+  gap: 3px;
+}
+
+.dash__score-meta .strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dash__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 650;
+  color: var(--met);
+}
+
+/* ---------- Card row ---------- */
+
+.dash__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .dash__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dash__history {
+  display: grid;
+  gap: 8px;
+}
+
+.dash__history li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dash__history li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* ---------- Trend ---------- */
+
+.dash__trend {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 22px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.dash__trend-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.dash__trend-head h2 {
+  font-size: 1.1rem;
+  margin-top: 3px;
+}
+
+.dash__note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  padding-top: 4px;
+}
